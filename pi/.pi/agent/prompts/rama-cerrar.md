@@ -3,6 +3,8 @@ description: Cerrar la rama de una funcionalidad e integrarla en la rama base
 argument-hint: [nombre de la rama; por defecto, en la que estoy]
 ---
 
+**Argumento recibido**: ${@:-(ninguno)}
+
 Cierra la funcionalidad: intégrala en la rama base y borra la rama. Enséñame qué vas a
 integrar y espera mi OK antes de tocar nada.
 

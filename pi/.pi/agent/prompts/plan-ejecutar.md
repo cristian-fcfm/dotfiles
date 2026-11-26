@@ -3,6 +3,8 @@ description: Ejecutar el siguiente ciclo pendiente del PLAN.md de esta rama
 argument-hint: [nº de ciclo, si quiero uno concreto]
 ---
 
+**Argumento recibido**: ${@:-(ninguno)}
+
 Ejecuta **un** ciclo del plan y para. Nada más.
 
 Este comando está pensado para que lo corra un agente que no estuvo en la

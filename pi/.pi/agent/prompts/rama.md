@@ -3,6 +3,8 @@ description: Abrir una rama para una funcionalidad, con su plan ejecutable
 argument-hint: [la funcionalidad que voy a construir]
 ---
 
+**Argumento recibido**: ${@:-(ninguno)}
+
 Abre una rama para la funcionalidad que te describo en el argumento. Una
 funcionalidad = una rama = un plan. Enséñame el plan y espera mi OK antes de crear
 nada. No hagas push.

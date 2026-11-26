@@ -3,6 +3,8 @@ description: Preparar commits atómicos siguiendo Conventional Commits
 argument-hint: [contexto o matiz que deba tener en cuenta]
 ---
 
+**Argumento recibido**: ${@:-(ninguno)}
+
 Prepara los commits de los cambios actuales. Invocar este comando **es** la
 petición explícita de commitear que pide mi AGENTS.md, pero enséñame el plan
 con todos los mensajes de una vez y espera un único OK antes de ejecutar
