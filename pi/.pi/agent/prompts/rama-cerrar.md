@@ -15,8 +15,14 @@ decidiré yo.
 ## 1. Situarte
 
 La rama objetivo es la del argumento; si no lo doy, la rama actual
-(`git branch --show-current`). Llámala `<rama>`. `<base>` es `dev`, siempre. Si la
-actual **es** `<base>`, párate: no hay nada que cerrar.
+(`git branch --show-current`). Llámala `<rama>`.
+
+`<base>` es el nombre de la cabecera `Base` de `PLAN.md` (sin el sha): la resolvió
+`/rama` al abrir la rama y es la fuente única. Si no hay `PLAN.md` o su cabecera no
+tiene `Base` (plan antiguo), resuélvela como `/rama` —línea ``Rama base: `<nombre>` ``
+del `AGENTS.md` del repo, si no `origin/HEAD` sin el prefijo `origin/`, si no
+pregúntame— y dime que no la sacaste del plan. Si la actual **es** `<base>`, párate:
+no hay nada que cerrar.
 
 ## 2. Puertas: si alguna falla, párate y dímelo
 
@@ -46,12 +52,23 @@ arreglo.
   rama, no lo que avanzó `<base>` mientras tanto).
 - Si el plan dejó una decisión difícil de revertir sin registrar, dímelo ahora: su
   sitio es un ADR y se commitea antes de integrar, no después.
+- Un commit más, que aún no existe y que entra con el mismo OK: el cierre de la
+  propuesta que el plan referencia, `docs: marcar <slug> como construida`. Solo cambia
+  `docs/proposals/<slug>.md` (ver §4).
 
 Espera mi OK.
 
 ## 4. Integrar
 
-Primero, poner `<base>` al día: `git fetch origin` (solo lee) y, si va por detrás,
+Con el OK, **antes de integrar** y estando en `<rama>`, cierra la propuesta del plan
+(`docs/proposals/<slug>.md`): su estado pasa a `construida` y «Revisiones» gana la
+línea ``- **<fecha>** — construida: <N> ciclos; integrada en `<base>` `` (sin hashes:
+el rebase los cambia; `git log --grep <slug>` los encuentra). Después `git add` de
+ese fichero solo y `git commit -m "docs: marcar <slug> como construida"`. Si el plan
+no referencia propuesta (`—`), no hay nada que cerrar y este paso se omite. Invocar
+`/rama-cerrar` ya es la petición de commitear esto (no incluye push).
+
+Luego, poner `<base>` al día: `git fetch origin` (solo lee) y, si va por detrás,
 `git switch <base>` + `git merge --ff-only origin/<base>`. Si eso no es fast-forward,
 párate: `<base>` ha divergido y eso lo miramos juntos.
 
@@ -108,20 +125,19 @@ ya se registró en el paso 3.
 
 ## 6. Cerrar
 
-- `git log --oneline -5` de `<base>`, `git status --short` y `git branch`.
+- `git log --oneline -5` de `<base>`, `git status --short` y `git branch`. El estado
+  debe salir **vacío**: el cierre de la propuesta ya entró en la integración. Si no
+  lo está, dime qué sobra; no lo dejes «para el próximo `/commit`».
 - Si la rama existe en `origin`, recuérdamelo: queda viva ahí y limpiarla es un push
   que decido yo.
-- **Cierra la propuesta** que el plan referencia: su estado pasa a `construida`
-  (edita `docs/proposals/<slug>.md`; ese cambio queda pendiente para el próximo
-  `/commit`). Si la funcionalidad se descartó en vez de integrarse, `descartada` con
-  motivo en «Revisiones».
 - Si el plan dejó gaps de aprendizaje detectados, recuérdame registrarlos en
   `aprendizaje.yaml` (AGENTS.md).
 
 ## Descartar en vez de integrar
 
 Solo si te lo digo con esas palabras. Antes de borrar nada, enséñame
-`git log --oneline <base>..<rama>` y dime qué trabajo se pierde exactamente. Con mi
+`git log --oneline <base>..<rama>` y dime qué trabajo se pierde exactamente, y que
+después commitearás en `<base>` el cierre de la propuesta como `descartada`. Con mi
 confirmación explícita, y no antes:
 
 ```
@@ -129,3 +145,8 @@ git switch <base>
 git branch -D <rama>
 rm PLAN.md
 ```
+
+Luego, en `<base>`, edita `docs/proposals/<slug>.md`: estado `descartada` y, en
+«Revisiones», el motivo. `git add` de ese fichero solo y
+`git commit -m "docs: marcar <slug> como descartada"`. Cierra con
+`git status --short` vacío: el descarte también termina limpio.
