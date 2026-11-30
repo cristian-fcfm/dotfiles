@@ -19,9 +19,18 @@ historia se entienda dentro de tres meses.
 
 ## 1. Comprobaciones previas
 
-- **Rama base**: `dev`, siempre. Llámala `<base>`.
-- **¿Dónde estoy?** `git branch --show-current`. Si ya estás en una rama de
-  funcionalidad, no anides otra encima: vuelve a `<base>` antes de crear.
+- **Rama base**: resuélvela, no la supongas. Llámala `<base>`. En orden, parando en la
+  primera que dé resultado:
+  1. la línea ``Rama base: `<nombre>` `` del `AGENTS.md` del repo;
+  2. `git symbolic-ref --short refs/remotes/origin/HEAD`, quitando el prefijo `origin/`;
+  3. si ninguna da resultado (el comando sale con error, o no hay `origin`), pregúntame
+     y no crees nada.
+
+  Dime la base elegida y su origen («declarada en AGENTS.md» / «origin/HEAD») antes de
+  enseñar el plan. Si la rama resuelta no existe en local, dímelo y pregúntame: no
+  hagas `git switch -c` desde una ref que no existe.
+- **¿Dónde estoy?** `git branch --show-current`. Si no es `<base>`, no anides otra
+  rama encima: párate y pídeme volver a `<base>` antes de crear.
 - **¿Hay un `PLAN.md` en la raíz?** Es andamiaje no rastreado, así que sobrevive a un
   `git switch` y puede ser de otra funcionalidad. Si existe, léele la cabecera: si su
   rama sigue viva y con ciclos pendientes, párate y dímelo — hay trabajo a medias y
@@ -31,9 +40,13 @@ historia se entienda dentro de tres meses.
   Actualiza con `git merge --ff-only` si te lo confirmo.
 - **¿Hay cambios sin commitear?** `git switch -c` se los lleva a la rama nueva sin
   avisar, y eso ensucia el primer commit con cosas de otro motivo. Si los hay, dime qué
-  son y espera: o se commitean donde están (con `/commit`), o `git stash` aquí y
-  `git stash pop` ya en la rama nueva. Nunca los descartes ni los arrastres por tu
-  cuenta.
+  son y espera. Nunca los descartes ni los arrastres por tu cuenta.
+  - Si son exactamente `docs/proposals/<slug>.md`, `docs/design/<slug>.md` y, si
+    existe, `docs/design/<slug>/` (la propuesta y el diseño de esta funcionalidad, que
+    viven en `<base>`), recomiéndame `/commit` aquí en `<base>` con el mensaje
+    `docs: registrar propuesta y diseño de <slug>`, y espera. No sugieras `stash`.
+  - Si son de otra cosa, o una mezcla: se commitean donde están (con `/commit`), o
+    `git stash` aquí y `git stash pop` ya en la rama nueva.
 
 ## 2. Nombre
 
@@ -91,6 +104,10 @@ puede leer esa ruta, dímelo en vez de improvisar una estructura nueva.
 La cabecera lleva la **rama** a la que pertenece el plan. No es decorativo: como
 `PLAN.md` no está rastreado, es lo único que delata que el plan y la rama actual no
 son la misma cosa.
+
+La cabecera lleva también `Base: <base> en <sha corto>`, con la base resuelta en §1 y
+el sha de su punta (`git rev-parse --short <base>`). Es la fuente única de la base:
+`/rama-cerrar` la lee de ahí.
 
 Reglas del plan mientras se ejecuta:
 
