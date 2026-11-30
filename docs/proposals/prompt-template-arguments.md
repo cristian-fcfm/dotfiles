@@ -1,6 +1,6 @@
 # prompt-template-arguments
 
-- **Estado**: aprobada
+- **Estado**: construida
 - **Fecha**: 2026-11-25
 - **Diseño**: `docs/design/prompt-template-arguments.md`
 
@@ -85,3 +85,4 @@ regresión contra la dependencia real** (no contra el texto del `.md`).
 
 - **2026-11-25** — nace.
 - **2026-11-25** — aprobada por Cristian; se genera el diseño.
+- **2026-11-25** — construida: 4 ciclos, commit `39f8635`; integrada en `main`.
