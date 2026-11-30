@@ -1,6 +1,6 @@
 # branch-lifecycle-consistency
 
-- **Estado**: aprobada
+- **Estado**: construida
 - **Fecha**: 2026-11-25
 - **Diseño**: `docs/design/branch-lifecycle-consistency.md`
 
@@ -95,3 +95,4 @@ integración).
 
 - **2026-11-25** — nace.
 - **2026-11-25** — aprobada por Cristian; se genera el diseño.
+- **2026-11-25** — construida: 4 ciclos; integrada en `main`.
