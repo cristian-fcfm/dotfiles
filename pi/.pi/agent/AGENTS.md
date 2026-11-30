@@ -116,13 +116,15 @@ puedo teclearlas):
 Reglas de uso: todo trabajo no trivial nace como `propuesta` — venga de un backlog,
 de un ticket o de una idea. Para features nuevas no triviales, usa `sdd`; para mejoras de código o infra aisladas, usa `kaizen`; ante un bug o regresión, usa `diagnose`; antes de un cambio grande o ambiguo, propón `alinear`. Para implementar: sigue el diseño acordado en cambios incrementales y verificables, y cierra con `revisar`.
 
-Aislamiento: varios ciclos → rama propia con `/rama`; un solo ciclo → sobre la rama
-base, sin rama aparte.
+Aislamiento: varios ciclos → rama propia con `/rama`; un solo ciclo (kaizen, fix
+suelto) → sobre la rama base, sin rama ni `PLAN.md`.
 
 ## Aislamiento por funcionalidad (ramas)
 
-Una funcionalidad = una rama = un plan = una propuesta. Tres capas de documento, cada
-una con su lector, y cada una **referencia** a la anterior en vez de copiarla:
+Una funcionalidad de varios ciclos = una rama = un plan = una propuesta. La rama base
+de cada repo la resuelve `/rama` (línea `Rama base:` del `AGENTS.md` del repo, si no
+`origin/HEAD`) y queda en la cabecera de `PLAN.md`. Tres capas de documento, cada una
+con su lector, y cada una **referencia** a la anterior en vez de copiarla:
 
 - **Propuesta** (`docs/proposals/<slug>.md`, en git, rama base) — para mí: problema,
   viaje, decisiones clave, riesgos, criterios. ≤ ~100 líneas, auditable de una
