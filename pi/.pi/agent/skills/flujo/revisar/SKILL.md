@@ -56,7 +56,7 @@ solo-lectura (`--tools read,grep,find,ls`: sin `bash`, `edit` ni `write`).
    ```sh
    env -u PI_CODING_AGENT -u PI_SESSION_FILE -u PI_SESSION_ID \
        -u PI_MODEL -u PI_PROVIDER -u PI_REASONING_LEVEL \
-     pi --model opencode-go/glm-5.3-flash --thinking off \
+     pi --model anthropic/claude-sonnet-5-5 --thinking off \
         --no-session --tools read,grep,find,ls --no-mcp \
         --print "<brief>" > "$ARTEFACTOS/<eje>.md"
    ```
@@ -69,9 +69,9 @@ solo-lectura (`--tools read,grep,find,ls`: sin `bash`, `edit` ni `write`).
    `exit≠0`, se pasa del timeout que le pongas o devuelve salida vacía/no
    parseable, dilo explícitamente — «el eje X no pudo ejecutarse aislado, lo
    reviso en contexto» — y revisa ese eje en tu propio contexto. Si el fallo es
-   de modelo no disponible, reintenta ese eje una vez con el modelo por defecto
-   de `pi`; si también falla, aplica el fallback. La revisión no se aborta
-   entera, pero degradar sin avisar está prohibido.
+   de modelo no disponible, no lo cambies por otro: el modelo fijado es lo que
+   garantiza adónde va el código; aplica ese mismo fallback. La revisión no se
+   aborta entera, pero degradar sin avisar está prohibido.
 
 ## Eje Spec — ¿es lo que se acordó?
 

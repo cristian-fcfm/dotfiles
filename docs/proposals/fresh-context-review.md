@@ -117,8 +117,9 @@ sin mezcla), con comunicación por **punteros a contexto**, no copias.
 - ¿Esfuerzo escalado por riesgo (modo rápido para diffs triviales / profundo
   para auth, migraciones, CI)? El equipo Anthropic lo aplica (Quick/Standard/Deep).
   Resuelve Cristian o se deriva al diseño; no bloquea el diseño.
-- ¿Modelo de los revisores: el default (opus) o uno barato de `enabledModels`?
-  Resuelve Cristian; no bloquea el diseño, solo el ajuste de coste.
+- ~~¿Modelo de los revisores: el default (opus) o uno barato de `enabledModels`?~~
+  Resuelta: el proveedor va fijado en Anthropic porque el revisor puede leer
+  código de trabajo; el modelo y su calibración, en D9 del diseño.
 - ¿`pi --print` anidado funciona sin fricción (auth, env, TTY) desde el bash de
   pi? Se verifica con un spike mínimo al empezar el diseño; bloquea el diseño.
 

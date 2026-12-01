@@ -99,11 +99,13 @@ repo es deseable para el eje Estándares; solo se añadiría `--no-skills` si se
 observa que las skills del usuario contaminan al revisor (condición de
 reapertura, ver Alternativas).
 
-**D9 — Modelo del revisor configurable en el brief, default barato (detalle).**
-El modelo se pasa por `--model`. Default tentativo: `opencode-go/glm-5.3-flash`
-(probado en spike, barato, listado en `enabledModels`). Calibración pendiente de
-Cristian: si el eje Estándares con un modelo flash devuelve demasiado ruido o
-pierde bugs, subir a un modelo fuerte para ese eje. La propuesta deja el modelo
+**D9 — Modelo del revisor fijado en Anthropic (detalle).**
+El modelo se pasa por `--model`: `anthropic/claude-sonnet-5-5`. El revisor lee
+código que puede ser de trabajo, así que el proveedor va fijado y no se elige
+por coste; el default del spike, `opencode-go/glm-5.3-flash`, no está entre los
+proveedores autorizados para ese código. Calibración pendiente de Cristian: si
+el eje Estándares devuelve demasiado ruido o pierde bugs, subir a
+`claude-opus-5-5` del mismo proveedor. La propuesta deja el modelo
 como pregunta abierta no bloqueante; este default la resuelve de forma
 reversible sin cambiar alcance. Coste como dimensión a vigilar:
 `ddia-coste-como-metrica-01` (propuesto).
@@ -152,8 +154,7 @@ modificar nada.
   contexto del orquestador. La revisión no se aborta entera.
 - **Modelo no disponible** (`model_not_supported`, visto en spike con un ID de
   `enabledModels` inexistente) → se detecta por exit≠0 y mensaje; el orquestador
-  reintenta ese eje con el modelo por defecto de `pi` una vez; si también falla,
-  D6.
+  no cambia de modelo (D9) y aplica D6.
 - **Sin `PLAN.md` ni propuesta** → eje Spec escribe «no aplica» en
   `spec-pointers.md` y el orquestador lanza solo el eje Estándares (no se lanza
   un subproceso Spec que no tiene contrato contra el que juzgar).
@@ -195,7 +196,7 @@ Derivados cada uno de su padre en la propuesta:
   detalle: requeriría ≥3 procesos por hallazgo dudoso; aquí el filtrado D7 cubre
   el ruido dominante sin procesos extra.
 - **Modelo único fuerte para ambos ejes** — más recall, más coste. Reapertura:
-  si la calibración D9 muestra que el flash pierde bugs reales.
+  si con sonnet el eje Estándares pierde bugs reales (calibración D9).
 
 ## Evidencia
 
@@ -229,5 +230,5 @@ no lo tiene). Gaps detectados para proponer a Cristian (sin escribir en
 `aprendizaje.yaml` hasta que confirme):
 - *Orquestación de subagentes por CLI* (limpieza de env, `--no-session`, CAP de
   rondas): decisión de diseño tomada sin principio propio específico.
-- *Calibración de modelo por tarea de revisión* (flash vs fuerte por eje):
+- *Calibración de modelo por tarea de revisión* (sonnet vs opus por eje):
   pendiente de evidencia de uso.
