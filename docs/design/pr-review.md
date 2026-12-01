@@ -225,7 +225,8 @@ Artefactos en `$A = $(mktemp -d)`:
 | Un eje sale con exit≠0, timeout o vacío | revisa ese eje en contexto y lo avisa (`agentes-fallback-01`, propuesto); el orquestador también corre en `anthropic` |
 | Modelo no disponible | no se cambia de modelo; mismo fallback |
 | 422 por una línea fuera del diff | mueve ese comentario al cuerpo (D10), reintenta **una** vez y lo dice |
-| 422 porque ya hay una review pendiente mía | **cerrado**: para y pide a Cristian que la envíe o la borre en GitHub |
+| 422 porque ya hay una review pendiente mía | **cerrado**: no reintenta; localiza la pendiente y muestra su enlace (puede ser la recién creada si se perdió la respuesta), para y pide a Cristian que la envíe o la borre en GitHub |
+| Falla la lectura de reviews previas en V7 | **cerrado**: para y lo dice; no lo trata como ronda 1 |
 | `LAST` inalcanzable | revisión completa, y lo dice |
 | PR en borrador (*draft*) o cerrado | lo dice y pregunta si sigue |
 
