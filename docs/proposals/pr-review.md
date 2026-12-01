@@ -1,6 +1,6 @@
 # pr-review
 
-- **Estado**: aprobada
+- **Estado**: construida
 - **Fecha**: 2026-12-01
 - **Diseño**: `docs/design/pr-review.md`
 
@@ -140,3 +140,6 @@ escriben como piezas reutilizables por la futura auditoría.
 
 - **2026-12-01** — nace.
 - **2026-12-01** — aprobada; diseño generado.
+- **2026-12-01** — construida: 6 ciclos; integrada en `main`; pendiente: medir
+  con una segunda cuenta si la review pendiente notifica al autor (antes del
+  primer repo de trabajo) y ejercer en vivo la tercera ronda de V7.
