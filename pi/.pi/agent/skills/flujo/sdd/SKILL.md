@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: 'Construye una feature compleja con spec conversada, contrato Gherkin, puerta humana y TDD estricto.'
+description: 'Construye una feature compleja con spec conversada, contrato Gherkin, puerta humana, TDD estricto y mutación.'
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,11 @@ Fase de construcción robusta para features no triviales. El código es secundar
 2. **Contrato Gherkin**: Destila la spec en escenarios `.feature` ejecutables (`Given/When/Then`).
    - ⏸ **PUERTA HUMANA**: Espera mi aprobación explícita del contrato antes de escribir código.
 3. **TDD estricto**: Un test a la vez (Rojo → Verde → Refactor). Nada de código de producción sin un test rojo que lo pida.
-4. **Review (Judge)**: El juego entero. Aprueba o poda. Si hay código que nadie pidió o escenarios sin test, rechaza.
+4. **Mutación**: El verificador determinista de los tests. Sobre el código de producción que tocó la feature, introduce mutantes (invertir una condición, mover un límite, devolver un valor fijo, borrar una llamada) y corre los tests: cada mutante que sobrevive es un comportamiento sin test.
+   - Usa la herramienta del stack si ya está instalada (Stryker, mutmut, go-mutesting…); si no, a mano, al menos un mutante por rama nueva. No instales nada sin mi OK.
+   - A mano, deshaz cada mutante antes del siguiente; al acabar, `git diff` no contiene ninguno.
+   - Cada superviviente se mata con un test (vuelta al paso 3) o se justifica en la bitácora del `PLAN.md`.
+5. **Review (Judge)**: El juego entero. Aprueba o poda. Si hay código que nadie pidió, escenarios sin test o mutantes vivos sin justificar, rechaza.
 
 ## Reglas
 
@@ -29,4 +33,4 @@ Fase de construcción robusta para features no triviales. El código es secundar
 
 ## Cierre
 
-Cuando el review esté aprobado y el TDD completado, lista los artefactos generados y encadena: `/skill:revisar` → `/commit` (un ciclo del plan = un commit atómico) → `/rama-cerrar`.
+Cuando el review esté aprobado y el TDD y la mutación completados, lista los artefactos generados y encadena: `/skill:revisar` → `/commit` (un ciclo del plan = un commit atómico) → `/rama-cerrar`.
