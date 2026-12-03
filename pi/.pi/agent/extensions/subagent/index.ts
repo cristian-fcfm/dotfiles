@@ -30,7 +30,7 @@ export default function (pi: ExtensionAPI) {
 		name: "subagent",
 		label: "Subagent",
 		description:
-			"Lanza de 1 a 4 subagentes de solo lectura en paralelo, cada uno con contexto limpio. Solo para tareas independientes. No ven esta conversación: `task` lleva rutas, comandos y qué devolver.",
+			"Lanza de 1 a 4 subagentes de solo lectura en paralelo, cada uno con contexto limpio. Solo para tareas independientes. No ven esta conversación: `task` lleva rutas, comandos y qué devolver y, si sale de una petición del usuario, esa petición literal entre comillas, no parafraseada.",
 		parameters: Params,
 		async execute(_id, params, signal, _onUpdate, ctx) {
 			const load = (name: string) => loadAgent(name, readAgentFile);

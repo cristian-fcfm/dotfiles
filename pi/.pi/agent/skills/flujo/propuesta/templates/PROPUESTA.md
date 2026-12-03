@@ -3,6 +3,8 @@
 - **Estado**: borrador | aprobada | construida | descartada
 - **Fecha**: AAAA-MM-DD
 - **Diseño**: `docs/design/<slug>.md` (se genera tras aprobar; hasta entonces «—»)
+- **Petición**: «…» — mi mensaje que la origina, **literal** y sin parafrasear: es
+  lo que leen los agentes de las capas siguientes cuando dudan de qué se pidió.
 
 Presupuesto: ≤ ~100 líneas, tope duro 150; se audita de una sentada (~10 min). Si
 no cabe, no falta espacio: son dos propuestas, o hay detalle que pertenece al
