@@ -19,19 +19,14 @@ sobre calidad, el eje Estándares no opina sobre alcance. Al ser independientes 
 corren en paralelo, un agente por eje, y luego se juntan los hallazgos.
 
 **Cómo**: una sola llamada a la tool `subagent` con dos tareas `revisor` (una por eje).
-Cada tarea lleva referencias, no copias: el comando del diff (`git diff`), la ruta de
-esta skill (`~/.pi/agent/skills/flujo/revisar/SKILL.md`) y qué sección aplicar. Para
-Spec, además las rutas de `PLAN.md`, la propuesta y el diseño. Si el eje Spec no aplica
-(ver abajo), una sola tarea. Los revisores no editan ni registran gaps: eso lo haces tú
-al cierre.
+Para que el implementador no se revise a sí mismo, cada `revisor` corre con contexto
+fresco, y su definición (`~/.pi/agent/agents/revisor.md`) fija el modelo y lo deja
+determinísticamente en solo lectura: `read, grep, find, ls`, sin `bash`, `edit` ni
+`write`. Los revisores no editan ni registran gaps: eso lo haces tú al cierre.
 
 Presenta los informes en dos secciones, **Spec** y **Estándares**, tal cual, sin
 mezclarlos en un ranking común ni reordenarlos. Si la tool `subagent` no existe, corre
 los ejes uno tras otro en esta misma sesión.
-
-Para que el implementador no se revise a sí mismo, cada eje corre
-como **subproceso `pi --print` con contexto fresco** (`--no-session`), determinísticamente
-solo-lectura (`--tools read,grep,find,ls`: sin `bash`, `edit` ni `write`).
 
 ## Orquestación (preparar y lanzar)
 
@@ -50,24 +45,15 @@ solo-lectura (`--tools read,grep,find,ls`: sin `bash`, `edit` ni `write`).
      por ti: el revisor corre sin `bash` y no puede ejecutar el script.
    - `smells-pointer.txt` — ruta absoluta a `SMELLS.md` (el baseline de smells de
      este directorio); lo consume el eje Estándares.
-3. **Lanza los dos ejes en paralelo** (dos tool-calls `bash` en el mismo turno),
-   cada uno aislado con el comando canónico (sustituye `<eje>` y el brief):
-
-   ```sh
-   env -u PI_CODING_AGENT -u PI_SESSION_FILE -u PI_SESSION_ID \
-       -u PI_MODEL -u PI_PROVIDER -u PI_REASONING_LEVEL \
-     pi --model anthropic/claude-sonnet-5-5 --thinking off \
-        --no-session --tools read,grep,find,ls --no-mcp \
-        --print "<brief>" > "$ARTEFACTOS/<eje>.md"
-   ```
-
-   El brief del revisor **solo lleva rutas** de los artefactos, nunca su contenido
-   pegado: el revisor los lee con `read`. Sin `PLAN.md` ni propuesta no lances el
-   subproceso Spec: no tiene contrato contra el que juzgar. Escribe «no aplica» en
+3. **Lanza los dos ejes en paralelo**: una sola llamada a la tool `subagent` con
+   una tarea `revisor` por eje. La tarea es el brief de su eje (ver cada eje) y
+   **solo lleva rutas** de los artefactos, nunca su contenido pegado: el revisor
+   los lee con `read`. Sin `PLAN.md` ni propuesta no lances la tarea Spec: no
+   tiene contrato contra el que juzgar. Escribe «no aplica» en
    `spec-pointers.md` y lanza solo Estándares; en el cierre lo dices en una línea.
-4. **Fallos del subproceso (nunca en silencio)**: si un subproceso devuelve
-   `exit≠0`, se pasa del timeout que le pongas o devuelve salida vacía/no
-   parseable, dilo explícitamente — «el eje X no pudo ejecutarse aislado, lo
+4. **Fallos del revisor (nunca en silencio)**: si la tool devuelve `falló…` para
+   un eje (exit≠0, timeout, modelo no disponible) o su salida está vacía o no se
+   puede interpretar, dilo explícitamente — «el eje X no pudo ejecutarse aislado, lo
    reviso en contexto» — y revisa ese eje en tu propio contexto. Si el fallo es
    de modelo no disponible, no lo cambies por otro: el modelo fijado es lo que
    garantiza adónde va el código; aplica ese mismo fallback. La revisión no se
@@ -80,7 +66,7 @@ referencia, la propuesta (`docs/proposals/<slug>.md`) y su diseño
 (`docs/design/<slug>.md`) — no contra tu criterio. Si chocan, manda la propuesta: es
 lo que aprobé.
 
-Corre en el subproceso aislado, no en tu contexto. Tu brief para él contiene: el rol
+Corre en un `revisor` aislado, no en tu contexto. Tu brief para él contiene: el rol
 (revisor solo-lectura, no modifica nada del repo), las rutas de `diff.patch`,
 `commits.txt` y `spec-pointers.md` en `$ARTEFACTOS`, los 6 puntos siguientes como
 instrucciones del eje, el formato de salida y el límite **≤400 palabras** por informe
@@ -110,7 +96,7 @@ para evitar.
 
 ## Eje Estándares — ¿está bien hecho?
 
-Corre en el subproceso aislado, no en tu contexto. Tu brief para él contiene: el rol
+Corre en un `revisor` aislado, no en tu contexto. Tu brief para él contiene: el rol
 (revisor solo-lectura, no modifica nada del repo), las rutas de `diff.patch`,
 `commits.txt`, `principios.md` y `smells-pointer.txt` en `$ARTEFACTOS`, los 9 puntos
 siguientes como
@@ -156,7 +142,7 @@ estilo/diagnóstico?).
 - **Ronda 2** (solo tras arreglar hallazgos de la ronda 1): re-extrae el
   `diff.patch` con solo el diff nuevo (commits y cambios del árbol desde la
   ronda 1), escribe `no-repetir.md` en `$ARTEFACTOS` con los hallazgos ya
-  posteados, y lanza los subprocesos con esas rutas en el brief: re-revisa solo
+  posteados, y lanza los revisores con esas rutas en el brief: re-revisa solo
   lo nuevo y no repite hallazgos ya posteados.
 - **No hay ronda 3**: si tras la ronda 2 siguen quedando hallazgos, para y
   escala a Cristian con el estado, en vez de seguir iterando.

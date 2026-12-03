@@ -146,3 +146,6 @@ sin mezcla), con comunicación por **punteros a contexto**, no copias.
   ruido en agregación, cap de 2 rondas con re-revisión solo-diff-nuevo y pregunta
   abierta de esfuerzo por riesgo; registra alternativas swarm/voto descartadas.
 - **2026-11-23** — aprobada por Cristian; se genera el diseño.
+- **2026-12-01** — decisión 1 sustituida: los revisores se lanzan con la tool `subagent`
+  (`parallel-subagents`), y el agente `revisor` fija modelo y tools de solo lectura
+  en vez del comando `pi --print` inline.
