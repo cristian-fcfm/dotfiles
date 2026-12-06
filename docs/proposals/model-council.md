@@ -117,5 +117,5 @@ no cuenta. El voto final sigue siendo mío.
 - **2026-12-01** — enmienda: votación anónima entre consejeros sin voto propio decide la vertebral, en vez del sintetizador (sesgo por autoría). Cambian viaje, patrón, decisiones 4–7, alternativas, riesgos y criterios.
 - **2026-12-01** — enmienda: sin `consejo.md` ni propuestas crudas en el repo; viven en `$TMPDIR` y lo auditable va al resumen (decisión 6, viaje, riesgos, criterios).
 - **2026-12-01** — aprobada.
-- **2026-12-03** — enmienda: riesgo aceptado del empate seguro con dos propuestas y el tercer consejero caído en ambas rondas (hallado en la validación manual, T9).
-- **2026-12-03** — construida: 6 ciclos; integrada en `main`.
+- **2026-12-06** — enmienda: riesgo aceptado del empate seguro con dos propuestas y el tercer consejero caído en ambas rondas (hallado en la validación manual, T9).
+- **2026-12-06** — construida: 6 ciclos; integrada en `main`.
