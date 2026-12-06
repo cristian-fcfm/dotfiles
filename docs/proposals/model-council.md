@@ -70,7 +70,7 @@ no cuenta. El voto final sigue siendo mío.
 - Síntesis «Frankenstein» que mezcle diseños incompatibles: lo frena la vertebral única. Lo acepta Cristian.
 - Sin la conversación, un consejero puede proponer algo que ya descarté: la síntesis lo descarta citando mi mensaje. Lo acepta Cristian.
 - El sintetizador conoce la autoría al sumar riesgos de las otras: ya no elige la base, y los riesgos compartidos que descarte salen en el resumen. Sin registro commiteado, omitir un riesgo que solo vio una propuesta no se puede auditar después. Lo acepta Cristian.
-- Con dos votos por propuesta hay empates: los desempata el sintetizador, a la vista en el resumen. Lo acepta Cristian.
+- Con dos votos por propuesta hay empates: los desempata el sintetizador, a la vista en el resumen. Con solo dos propuestas y el tercer consejero caído también al votar, el empate es seguro (`1 · 1`): la vertebral la elige siempre el sintetizador, conociendo la autoría. Lo acepta Cristian.
 - Los nombres de modelos de Copilot cambian: un consejero con modelo retirado falla de forma visible (V9). Lo acepta Cristian.
 
 ## Fuera de alcance
@@ -117,3 +117,4 @@ no cuenta. El voto final sigue siendo mío.
 - **2026-12-01** — enmienda: votación anónima entre consejeros sin voto propio decide la vertebral, en vez del sintetizador (sesgo por autoría). Cambian viaje, patrón, decisiones 4–7, alternativas, riesgos y criterios.
 - **2026-12-01** — enmienda: sin `consejo.md` ni propuestas crudas en el repo; viven en `$TMPDIR` y lo auditable va al resumen (decisión 6, viaje, riesgos, criterios).
 - **2026-12-01** — aprobada.
+- **2026-12-03** — enmienda: riesgo aceptado del empate seguro con dos propuestas y el tercer consejero caído en ambas rondas (hallado en la validación manual, T9).

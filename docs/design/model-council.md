@@ -45,6 +45,8 @@ riesgos. Lo que ya dice la propuesta se enlaza, no se repite.
   suma 1 punto. Un votante cuya propuesta falló no tiene nada que quitar: su
   primera suma 1, como en todos, para que cada voto pese igual. Gana la de más
   puntos; un empate lo desempata el sintetizador con motivo en el resumen.
+  Con dos propuestas y el tercer consejero sin votar, el empate `1 · 1` es
+  seguro y decide siempre el sintetizador: riesgo aceptado en la propuesta.
 - **D6** (clave 6) — Antes de sintetizar: `case "$PI_MODEL" in *opus*)`; si no,
   para, dice «cambia a Opus con `/model` y dime “sigue”» y no escribe nada. El
   directorio temporal sobrevive, así que al seguir no se relanza el consejo. La
