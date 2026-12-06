@@ -46,10 +46,50 @@ decisiones**. Según el tipo de trabajo:
 
 Respeta la REGLA DE PRECEDENCIA de `AGENTS.md`: cita principios por `id`, marca gaps.
 
+## 3a. Consejo (solo propuesta nueva)
+
+Tras explorar y alinear, y **antes** de escribir nada en `docs/proposals/`, la propuesta
+nueva nace de tres propuestas independientes. Formatos, fallos y criterios exactos:
+`docs/design/model-council.md` (D1–D13); aquí solo el orden.
+
+1. **Cuándo (D7)**: solo en propuesta nueva. La iteración por slug y el § 6 no
+   convocan, salvo que yo lo pida. No redactes borrador propio: tu papel es convocar,
+   contar y sintetizar.
+2. **Proponer (D3)**: una sola llamada a la tool `subagent` con tres tareas, una por
+   `consejero-claude`, `consejero-gpt` y `consejero-gemini`. Cada tarea empieza por
+   `Modo: proponer` y lleva el slug, mis mensajes **literales** entre comillas (cada
+   uno tras la pregunta tuya a la que responde) y las rutas absolutas del repo,
+   `CONTEXT.md`, `docs/adr/` y `templates/PROPUESTA.md`. Nunca un resumen tuyo ni lo
+   que exploraste.
+3. **Anonimato (D4)**: `DIR=$(mktemp -d)`; con `scripts/council.ts assign <los que
+   entregaron>` obtienes `{"A":"gpt",...}`; copia cada propuesta **tal cual** a
+   `$DIR/<letra>.md` con `write`. La asignación vive solo en tu contexto, nunca en
+   disco. Antes de votar, `rg -il 'claude|anthropic|opus|gpt|openai|gemini|google' $DIR`
+   y borra lo que identifique al autor (no los temas legítimos).
+4. **Votar (D10)**: otra llamada `subagent` con tres tareas (los mismos consejeros,
+   también el que no entregó si su modelo responde). Cada una empieza por `Modo: votar`
+   y lleva mis mismos mensajes literales y `$DIR/A.md`, `B.md`, `C.md`.
+5. **Recuento (D5, D11)**: `scripts/council.ts tally --map A=gpt,... --vote
+   claude='RANKING: ...' ...` (traduce el JSON de `assign` al `--map`). La vertebral
+   es la `GANADORA`; en un `EMPATE` desempatas tú con motivo en el resumen. Un voto que
+   falla o no parsea no cuenta.
+6. **Opus y síntesis (D6)**: `case "$PI_MODEL" in *opus*)`: si la sesión no
+   corre en Opus, **para antes de escribir nada**, di «cambia a Opus con `/model` y
+   dime “sigue”» y conserva `$DIR`. En Opus, el § 3 parte del texto de la vertebral,
+   le suma la unión de escenarios y riesgos de las otras y lleva sus patrones a
+   «Alternativas descartadas»; lo que choque con algo que ya decidí se descarta
+   citando mi mensaje.
+
+Si un consejero falla, sigues con el resto y nunca lo relanzas con otro modelo
+(ADR 0004). Con una sola propuesta no hay votación; sin ninguna, escribe como antes y
+dilo en una línea. Al enseñarme la propuesta añade el resumen de D13 (≤5 líneas).
+Todo el consejo vive en `$DIR`: no se commitea.
+
 ## 3. Escribir la propuesta (para mí)
 
 En `docs/proposals/<slug>.md` del repo donde trabajas (crea el directorio si no
-existe). Formato: [templates/PROPUESTA.md](./templates/PROPUESTA.md).
+existe). Formato: [templates/PROPUESTA.md](./templates/PROPUESTA.md). Si hubo consejo, parte de
+la **vertebral** del § 3a y no de un borrador tuyo.
 
 Reglas:
 
@@ -89,6 +129,8 @@ Antes de enseñármela, pásala por estas preguntas:
   tiene quién lo acepta?
 - ¿Los criterios se pueden marcar uno a uno, no solo describir?
 - ¿La evidencia está enlazada y no pegada?
+- Con consejo: ¿cada patrón no elegido está en alternativas?
+- Con consejo: ¿el resumen nombra los riesgos compartidos que no integré?
 
 Si algo no pasa, la propuesta está a medio cocer: lo ambiguo se resuelve con
 `alinear`, no se adivina. Enséñamela solo en verde.
@@ -132,6 +174,8 @@ Feedback mío o lo aprendido durante el build:
 En la propuesta, cada iteración añade **una línea** a «Revisiones» (fecha — qué
 cambió); el porqué largo va al diseño o al mensaje de commit. La historia no se
 reescribe: se apila.
+
+Las enmiendas no convocan al consejo (§ 3a) salvo que yo lo pida.
 
 ## 7. Cerrar
 
