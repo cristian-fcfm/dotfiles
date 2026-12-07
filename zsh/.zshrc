@@ -147,13 +147,6 @@ alias gcm='git commit -m'
 # ─── Lazygit ────────────────────────────────────────────────────────────────
 alias lg='lazygit'
 
-# ─── Tmux (for remote SSH sessions only) ─────────────────────────────────────
-alias t='tmux'
-alias ta='tmux attach-session -t'
-alias tls='tmux list-sessions'
-alias tn='tmux new-session -s'
-alias tkill='tmux kill-session -t'
-
 # ─── Neovim ─────────────────────────────────────────────────────────────────
 alias v='nvim'
 alias vi='nvim'
