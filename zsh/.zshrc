@@ -282,10 +282,10 @@ if command -v zoxide &> /dev/null; then
     alias config='z ~/.config'
     alias downloads='z ~/Downloads'
     alias documents='z ~/Documents'
-    alias projects='z ~/Documents/development/'
-    alias dots='z ~/Documents/development/personal/dotfiles/'
-    alias proj='z ~/Documents/development/ && ll'
-    alias dotslg='z ~/Documents/development/personal/dotfiles/ && lg'
+    alias projects='z ~/development/'
+    alias dots='z ~/development/personal/dotfiles/'
+    alias proj='z ~/development/ && ll'
+    alias dotslg='z ~/development/personal/dotfiles/ && lg'
 fi
 
 # fzf keybindings y completion - si está instalado
